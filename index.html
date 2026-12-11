@@ -133,6 +133,9 @@ summary h2{font-size:28px;flex:1}summary .t{font:700 20px "Barlow Condensed",san
 .param.hot{background:#fff;color:var(--navy);transform:scale(1.14);box-shadow:0 8px 22px #0004;animation:pulse .6s infinite alternate}
 .hint{visibility:hidden;align-self:center;padding:8px 14px;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:16px;position:relative;margin-bottom:4px}
 .hint::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.chg{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);max-width:480px;margin:auto;padding:22px 18px;border-radius:24px;background:#fff;color:var(--navy);text-align:center;box-shadow:0 24px 60px #0007;display:none;z-index:2}
+.chg.on{display:block;animation:pop .25s ease-out}.chg span{display:block;font:800 30px/1.1 "Barlow Condensed",sans-serif}
+.chg b{display:block;font-size:clamp(90px,30vw,140px);line-height:1;margin:6px 0}.chg small{font-size:16px;font-weight:600;opacity:.8}
 .hint.on{visibility:visible;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translateY(6px);opacity:0}}
 .next b{font-weight:600}.next.hot{background:#fff;color:var(--navy);animation:pulse 1s infinite alternate}
@@ -140,10 +143,11 @@ summary h2{font-size:28px;flex:1}summary .t{font:700 20px "Barlow Condensed",san
 .intro{width:100%;max-width:520px;text-align:left}
 .intro h2{font-size:clamp(36px,10vw,52px);margin:6px 0 10px}
 .intro ul{margin:10px 0 0;padding-left:20px}.intro li+li{margin-top:6px}.intro p{margin:4px 0}
-.ctl{display:flex;justify-content:center;align-items:center;gap:18px;padding-top:8px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:8px}
 .ctl .s{width:56px;height:56px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
 .ctl .b{width:78px;height:78px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
 .ctl svg{width:26px;height:26px}.ctl .b svg{width:34px;height:34px}
+.plus{min-width:56px;height:56px;padding:0 10px;border-radius:999px;background:#ffffff2e;color:#fff;font:700 18px "Barlow Condensed",sans-serif}
 .ctl .wide{flex:1;max-width:300px;height:64px;border-radius:20px;background:#fff;color:var(--navy);font:800 24px "Barlow Condensed",sans-serif}
 .ask{position:absolute;left:18px;right:18px;top:70px;margin:auto;max-width:420px;padding:16px;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 20px 40px #0006;display:none}
 .ask.on{display:block}.ask p{margin:0 0 12px;font-weight:600}
@@ -153,7 +157,7 @@ summary h2{font-size:28px;flex:1}summary .t{font:700 20px "Barlow Condensed",san
 
 <script>
 {
-const DATA = [{"id":"puissance-machine","name":"Puissance","sub":"Machines","sessions":[{"warning":"Sur chaque, machine, toujour configuer immédiatement le \"Temps Restant\" avec le boutant dédié au-delà de 45 min pour ne pas être coupé automatiquement par la machine.","exercises":[{"name":"Vélo elliptique","diff":"Très difficile","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"25min, dont 9min de chauffe et 16 min d'exercice réparties en  ~5min d'effort max, ~11min de récup","general":[{"t":"Tronc gainé et le plus droit possible : éviter de bouger et de compenser avec les hanches","sub":[]}],"seqs":[{"name":"Chauffe","notes":[{"t":"Garder les bras libre pour intensifier l'exercice et travailler d'avantage gainage et mobilité.","sub":[]}],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Pédalage","res":"8","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Démarrage","mvt":"Rétropédalage","res":"8","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Pédalage","res":"11","cad":"Moyenne / Haute","dur":60,"bpm":"<110"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Rétropédalage","res":"11","cad":"Moyenne / Haute","dur":60,"bpm":"<110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"14","cad":"Haute","dur":60,"bpm":">110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Rétropédalage","res":"14","cad":"Haute","dur":60,"bpm":">110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"15","cad":"Haute","dur":60,"bpm":">130"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Rétropédalage","res":"15","cad":"Haute","dur":60,"bpm":">130"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Pédalage","res":"12","cad":"Haute","dur":60,"bpm":">110"}]}]},{"name":"Fractionné constant","notes":[{"t":"Utiliser les battants pour les bras pour l'effort et le support fixe central pour la récupération","sub":[]}],"groups":[{"n":8,"steps":[{"type":"Effort","mvt":"Pédalage","res":"18","cad":"Max","dur":20,"bpm":">170"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":40},{"type":"Effort","mvt":"Rétropédalage","res":"18","cad":"Max","dur":20,"bpm":">170"},{"type":"Récupération","mvt":"Rétropédalage","res":"8","cad":"Faible","dur":40}]}]}]},{"name":"Vélo horizontal","diff":"Difficile (plus d'inertie qu'au vélo elliptique)","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"16min, dont 4min de chauffe et 12 min d'exercice réparties en  ~5min d'effort max, ~7min de récup","general":[{"t":"30 secondes main sur les poignée devant, 30 secondes mains sur les poignées arrière","sub":[]},{"t":"Changer intensité à sa valeur 5sec avant la fin du temps","sub":[]},{"t":"Forcer le gainage (engagement abdos ; poitrine sortie)","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Pédalage","res":"6","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Pédalage","res":"8","cad":"Haute","dur":60,"bpm":"<120"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"10","cad":"Moyenne","dur":60,"bpm":"<140"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"12","cad":"Moyenne","dur":60,"bpm":"<120"}]}]},{"name":"Fractionné en pyramide","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Pédalage","res":"14","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]},{"n":6,"steps":[{"type":"Effort","mvt":"Pédalage","res":"16","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]},{"n":3,"steps":[{"type":"Effort","mvt":"Pédalage","res":"14","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]}]}]}],"kind":"machine","id":"puissance-machine-1","num":1,"img":null},{"warning":"Sur chaque, machine, toujour configuer immédiatement le \"Temps Restant\" avec le boutant dédié au-delà de 45 min pour ne pas être coupé automatiquement par la machine.","exercises":[{"name":"Rameur","diff":"Très difficile","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"25min, dont 10min de chauffe et 15 min d'exercice réparties en  ~5min d'effort, ~11min de récup","general":[{"t":"Ne pas se précipiter sur cet exercice, qui demande à avoir un mouvement correct (tronc gainé, torse sorti, jambes qui se fléchissent APRES que la rame ne passe les genoux)","sub":[]}],"seqs":[{"name":"Chauffe","notes":[{"t":"Préparer la dynamique du mouvement (bon geste) et un bon ancrage","sub":[]}],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Ramer","res":"2","cad":"3mn/500m","dur":120,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Ramer","res":"5","cad":"2mn45/500m","dur":120,"bpm":">100"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Ramer","res":"6","cad":"2mn40/500m","dur":120,"bpm":">130"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Ramer","res":"8","cad":"2mn30/500m","dur":120,"bpm":">130"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Ramer","res":"6","cad":"2mn45/500m","dur":120,"bpm":">110"}]},{"n":1,"steps":[{"type":"Récupération","mvt":"Pédalage","res":"6","cad":"3mn/500m","dur":10}]}]},{"name":"Fractionné constant","notes":[{"t":"Aller le plus vite et le plus fort possible tout en ayant un mouvement correct","sub":[]}],"groups":[{"n":12,"steps":[{"type":"Effort","mvt":"Ramer","res":"8","cad":"Max","dur":25},{"type":"Récupération","mvt":"Ramer","res":"4","cad":"3mn/500m","dur":50}]}]}]},{"name":"Tapis","diff":"Difficile à Très Difficile","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"16min, dont 6min de chauffe et 12 min30 d'exercice réparties en  ~4min d'effort, ~8min30 de récup","general":[{"t":"/!\\ Attention : Le changement de vitesse sur le tapis de course est difficile et prend du temps. Lors de la sortie de sprint, privilégier un saut pour se retirer du tapis et baisser la vitesse. Autre option, s'assurer que la manette directement accessible fonctionne bien et réduire la vitesse en s'accrochant aux manettes pour compenser la fatigue et éviter une chute.","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Marche engagée","cad":"6km/h","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Course","cad":"10km/h","dur":60,"bpm":">100"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"12km/h","dur":60,"bpm":">120"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"14km/h","dur":60,"bpm":">140"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"16km/h","dur":60,"bpm":">140"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Course","cad":"10km/h","dur":60,"bpm":"<120"}]}]},{"name":"Fractionné pyramide","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"18km/h","dur":30,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":60}]},{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"20km/h","dur":20,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":50}]},{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"18km/h","dur":30,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":60}]}]}]}],"kind":"machine","id":"puissance-machine-2","num":2,"img":"img/puissance-machine-2.webp"}],"img":"img/puissance-machine.webp","kind":"machine"},{"id":"puissance-libre","name":"Puissance","sub":"Libre","sessions":[{"warning":null,"exercises":[{"name":"Sauts sur support","diff":"Difficile à Très Difficile (gestion du lactate / sensation de butée / sauts de plus en plus durs)","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"6min40, dont presque 3mn d'effort intense.","general":[],"seqs":[{"name":"Fractionné","notes":[],"groups":[{"n":8,"steps":[{"type":"Effort","mvt":"Sauts dynamique - Rebonds","reps":"Max","cad":"Max","dur":20,"bpm":">140"},{"type":"Récupération","dur":30}]}]}]},{"name":"Poussée de traîneau","diff":"Difficile à Très difficile","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire)","dureeTxt":"25 à 30mn en fonction de la rapidité","general":[{"t":"Tronc gainé et le plus droit possible : éviter de bouger et de compenser avec les hanches","sub":[]},{"t":"Apporter tous les poids nécessaires au chargement max avant début de l'échauffement","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Poussée","reps":"3","charge":"Vide","cad":"Rapide","dur":45,"approx":true},{"type":"Récupération","dur":30}]},{"n":1,"steps":[{"type":"Chauffe","mvt":"Poussée","reps":"2","charge":"20 kg","cad":"Moyenne / Haute","dur":40,"approx":true},{"type":"Récupération","dur":30}]},{"n":1,"steps":[{"type":"Chauffe","mvt":"Poussée","reps":"3","charge":"40 kg","cad":"Moyenne / Haute","dur":50,"approx":true},{"type":"Récupération","dur":30}]}]},{"name":"Sprint sous charge","notes":[{"t":"Souffler 0 à 10s max entre les allers et retours selon intensité perçue","sub":[]}],"groups":[{"n":4,"steps":[{"type":"Effort","mvt":"Poussée","reps":"4","charge":"50 kg","cad":"Max","dur":120,"approx":true,"bpm":">140"},{"type":"Récupération","dur":60}]},{"n":4,"steps":[{"type":"Effort","mvt":"Poussée","reps":"3","charge":"60 kg","cad":"Max","dur":120,"approx":true,"bpm":">140"},{"type":"Récupération","dur":60}]}]}]},{"name":"Balancier au kettlebell","diff":"Moyenne à Difficile (l'exercice permet difficilement de bosser une vitesse très élevée et donc de la puissance à proprepement parler)","obj":"Travailler la moyenne intensité, le maintien de la posture (muscles du dos fixateurs des omoplates et des épaules), et l'activation des  musclesdu bas du corps pour le mouvement de retenue (ischios, tronc) et de bascule (fessiers, tronc)","dureeTxt":"9min, dont presque 3mn40 d'effort.","general":[{"t":"Bien gainer le tronc et engager intentionnellement les ischios pour la retenue de la kettle (excentrique) et les fessiers pour la poussée (concentrique)","sub":[]}],"seqs":[{"name":"Fractionné","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"8 kg","cad":"Rapide","dur":30},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]},{"n":2,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"12 kg","cad":"Moyenne à Rapide","dur":20},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]},{"n":3,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"8 kg","cad":"Rapide","dur":30},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]}]}]}],"kind":"libre","id":"puissance-libre-1","num":1,"img":null}],"img":"img/puissance-libre.webp","kind":"libre"}];
+const DATA = [{"label":"Puissance (Machine)","id":"puissance-machine","name":"Puissance","sub":"Machines","sessions":[{"warning":"Sur chaque, machine, toujour configuer immédiatement le \"Temps Restant\" avec le bouton dédié au-delà de 45 min pour ne pas être coupé automatiquement par la machine.","exercises":[{"name":"Vélo elliptique","diff":"Très difficile","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"25min, dont 9min de chauffe et 16 min d'exercice réparties en  ~5min d'effort max, ~11min de récup","general":[{"t":"Tronc gainé et le plus droit possible : éviter de bouger et de compenser avec les hanches","sub":[]}],"seqs":[{"name":"Chauffe","notes":[{"t":"Garder les bras libre pour intensifier l'exercice et travailler d'avantage gainage et mobilité.","sub":[]}],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Pédalage","res":"8","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Démarrage","mvt":"Rétropédalage","res":"8","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Pédalage","res":"11","cad":"Moyenne / Haute","dur":60,"bpm":"<110"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Rétropédalage","res":"11","cad":"Moyenne / Haute","dur":60,"bpm":"<110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"14","cad":"Haute","dur":60,"bpm":">110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Rétropédalage","res":"14","cad":"Haute","dur":60,"bpm":">110"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"15","cad":"Haute","dur":60,"bpm":">130"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Rétropédalage","res":"15","cad":"Haute","dur":60,"bpm":">130"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Pédalage","res":"12","cad":"Haute","dur":60,"bpm":">110"}]}]},{"name":"Fractionné constant","notes":[{"t":"Utiliser les battants pour les bras pour l'effort et le support fixe central pour la récupération","sub":[]}],"groups":[{"n":8,"steps":[{"type":"Effort","mvt":"Pédalage","res":"18","cad":"Max","dur":20,"bpm":">170"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":40},{"type":"Effort","mvt":"Rétropédalage","res":"18","cad":"Max","dur":20,"bpm":">170"},{"type":"Récupération","mvt":"Rétropédalage","res":"8","cad":"Faible","dur":40}]}]}]},{"name":"Vélo horizontal","diff":"Difficile (plus d'inertie qu'au vélo elliptique)","obj":"Travailler la haute intensité - circuit ventilatoire + système cardiovasculaire + gestion du lactate (déchet métabolique musculaire) + sollicitation des fibres rapides (mouvements rapides/explosifs)","dureeTxt":"16min, dont 4min de chauffe et 12 min d'exercice réparties en  ~5min d'effort max, ~7min de récup","general":[{"t":"30 secondes main sur les poignée devant, 30 secondes mains sur les poignées arrière","sub":[]},{"t":"Changer intensité à sa valeur 5sec avant la fin du temps","sub":[]},{"t":"Forcer le gainage (engagement abdos ; poitrine sortie)","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Pédalage","res":"6","cad":"Moyenne","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Pédalage","res":"8","cad":"Haute","dur":60,"bpm":"<120"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"10","cad":"Moyenne","dur":60,"bpm":"<140"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Pédalage","res":"12","cad":"Moyenne","dur":60,"bpm":"<120"}]}]},{"name":"Fractionné en pyramide","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Pédalage","res":"14","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]},{"n":6,"steps":[{"type":"Effort","mvt":"Pédalage","res":"16","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]},{"n":3,"steps":[{"type":"Effort","mvt":"Pédalage","res":"14","cad":"Max","dur":25,"bpm":">140"},{"type":"Récupération","mvt":"Pédalage","res":"8","cad":"Faible","dur":35}]}]}]}],"kind":"machine","id":"puissance-machine-1","num":1,"img":null},{"warning":"Sur chaque, machine, toujour configuer immédiatement le \"Temps Restant\" avec le bouton dédié au-delà de 45 min pour ne pas être coupé automatiquement par la machine.","exercises":[{"name":"Rameur","diff":"Très difficile","obj":"Travail de haute intensité (circuit ventilatoire, coeur, et gestion du lactate par les muscles) et sollicitation des fibres rapides (explosivité)","dureeTxt":"25min, dont 10min de chauffe et 15 min d'exercice réparties en  ~5min d'effort, ~11min de récup","general":[{"t":"Ne pas se précipiter sur cet exercice, qui demande à avoir un mouvement correct (tronc gainé, torse sorti, jambes qui se fléchissent APRES que la rame ne passe les genoux)","sub":[]}],"seqs":[{"name":"Chauffe","notes":[{"t":"Préparer la dynamique du mouvement (bon geste) et un bon ancrage","sub":[]}],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Ramer","res":"2","cad":"3mn/500m","dur":120,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Ramer","res":"5","cad":"2mn45/500m","dur":120,"bpm":">100"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Ramer","res":"6","cad":"2mn40/500m","dur":120,"bpm":">130"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Ramer","res":"8","cad":"2mn30/500m","dur":120,"bpm":">130"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Ramer","res":"6","cad":"2mn45/500m","dur":120,"bpm":">110"}]},{"n":1,"steps":[{"type":"Récupération","mvt":"Ramer","res":"6","cad":"3mn/500m","dur":10}]}]},{"name":"Fractionné constant","notes":[{"t":"Aller le plus vite et le plus fort possible tout en ayant un mouvement correct","sub":[]}],"groups":[{"n":12,"steps":[{"type":"Effort","mvt":"Ramer","res":"8","cad":"Max","dur":25},{"type":"Récupération","mvt":"Ramer","res":"4","cad":"3mn/500m","dur":50}]}]}]},{"name":"Tapis","diff":"Difficile à Très Difficile","obj":"Travail de haute intensité (circuit ventilatoire, coeur, et gestion du lactate par les muscles)","dureeTxt":"18min30, dont 6min de chauffe et 12 min30 d'exercice réparties en  ~4min d'effort, ~8min30 de récup","general":[{"t":"/!\\ Attention : Le changement de vitesse sur le tapis de course est difficile et prend du temps. Lors de la sortie de sprint, privilégier un saut pour se retirer du tapis et baisser la vitesse. Autre option, s'assurer que la manette directement accessible fonctionne bien et réduire la vitesse en s'accrochant aux manettes pour compenser la fatigue et éviter une chute.","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Démarrage","mvt":"Marche engagée","cad":"6km/h","dur":60,"bpm":"<100"}]},{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Course","cad":"10km/h","dur":60,"bpm":">100"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"12km/h","dur":60,"bpm":">120"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"14km/h","dur":60,"bpm":">140"}]},{"n":1,"steps":[{"type":"Montée en intensité","mvt":"Course","cad":"16km/h","dur":60,"bpm":">140"}]},{"n":1,"steps":[{"type":"Préparation à l'effort","mvt":"Course","cad":"10km/h","dur":60,"bpm":"<120"}]}]},{"name":"Fractionné pyramide","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"18km/h","dur":30,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":60}]},{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"20km/h","dur":20,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":50}]},{"n":3,"steps":[{"type":"Effort","mvt":"Course","cad":"18km/h","dur":30,"bpm":">140"},{"type":"Récupération","mvt":"Course","cad":"10km/h","dur":60}]}]}]}],"kind":"machine","id":"puissance-machine-2","num":2,"img":"img/puissance-machine-2.webp"}],"img":"img/puissance-machine.webp","kind":"machine"},{"label":"Puissance (Libre)","id":"puissance-libre","name":"Puissance","sub":"Libre","sessions":[{"warning":null,"exercises":[{"name":"Sauts sur support","diff":"Difficile à Très Difficile — Sensation de butée / difficulté à maintenir l'amplitude des sauts","obj":"Travail de haute intensité (circuit ventilatoire, coeur, et gestion du lactate par les muscles) et sollicitation des fibres rapides (explosivité)","dureeTxt":"6min40, dont presque 3mn d'effort intense.","general":[],"seqs":[{"name":"Fractionné","notes":[],"groups":[{"n":8,"steps":[{"type":"Effort","mvt":"Sauts dynamique - Rebonds","reps":"Max","cad":"Max","dur":20,"bpm":">140"},{"type":"Récupération","dur":30}]}]}]},{"name":"Poussée de traîneau","diff":"Difficile à Très difficile — Difficulté pour exploser le départ et maintenir la cadence","obj":"Travail de haute intensité (circuit ventilatoire, coeur, et gestion du lactate par les muscles) et sollicitation des fibres rapides (explosivité)","dureeTxt":"25 à 30mn en fonction de la rapidité","general":[{"t":"Tronc gainé et le plus droit possible : éviter de bouger et de compenser avec les hanches","sub":[]},{"t":"Apporter tous les poids nécessaires au chargement max avant début de l'échauffement","sub":[]}],"seqs":[{"name":"Chauffe","notes":[],"groups":[{"n":1,"steps":[{"type":"Pré-chauffe","mvt":"Poussée","reps":"3","charge":"Vide","cad":"Rapide","dur":45,"approx":true},{"type":"Récupération","dur":30}]},{"n":1,"steps":[{"type":"Chauffe","mvt":"Poussée","reps":"2","charge":"20 kg","cad":"Rapide","dur":40,"approx":true},{"type":"Récupération","dur":30}]},{"n":1,"steps":[{"type":"Chauffe","mvt":"Poussée","reps":"3","charge":"40 kg","cad":"Rapide","dur":50,"approx":true},{"type":"Récupération","dur":30}]}]},{"name":"Sprint sous charge","notes":[{"t":"Souffler 0 à 10s max entre les allers et retours selon intensité perçue","sub":[]}],"groups":[{"n":4,"steps":[{"type":"Effort","mvt":"Poussée","reps":"4","charge":"50 kg","cad":"Max","dur":120,"approx":true,"bpm":">140"},{"type":"Récupération","dur":60}]},{"n":4,"steps":[{"type":"Effort","mvt":"Poussée","reps":"3","charge":"60 kg","cad":"Max","dur":120,"approx":true,"bpm":">140"},{"type":"Récupération","dur":60}]}]}]},{"name":"Balancier au kettlebell","diff":"Moyenne à Difficile (l'exercice permet difficilement de bosser une vitesse très élevée et donc de la puissance à proprepement parler)","obj":"Travail de moyenne intensité, maintien de la posture (muscles du dos fixateurs des omoplates et des épaules), activation des muscles pour la retenue (ischios, tronc) et la bascule (fessiers, tronc)","dureeTxt":"9min, dont presque 3mn40 d'effort.","general":[{"t":"Bien gainer le tronc et engager intentionnellement les ischios pour la retenue de la kettle (excentrique) et les fessiers pour la poussée (concentrique)","sub":[]}],"seqs":[{"name":"Fractionné","notes":[],"groups":[{"n":3,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"8 kg","cad":"Rapide","dur":30},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]},{"n":2,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"12 kg","cad":"Moyenne à Rapide","dur":20},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]},{"n":3,"steps":[{"type":"Effort","mvt":"Balancier","reps":"Max","charge":"8 kg","cad":"Rapide","dur":30},{"type":"Récupération active","mvt":"Corde à sauter","cad":"Moyenne à Rapide","dur":30},{"type":"Récupération","dur":10}]}]}]}],"kind":"libre","id":"puissance-libre-1","num":1,"img":null}],"img":"img/puissance-libre.webp","kind":"libre"}];
 const app = document.getElementById('app'), run = document.getElementById('run');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ico = {
@@ -169,13 +173,21 @@ const ico = {
 const kind = t => /^effort/i.test(t) ? 'effort' : /^r[ée]cup/i.test(t) ? 'recup' : 'chauffe';
 const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
 const mins = s => { const m = Math.floor(s/60), r = Math.round(s%60); return r ? `${m} min ${String(r).padStart(2,'0')}` : `${m} min`; };
-const clab = c => c.sub ? `${c.name} · ${c.sub}` : c.name;
+const clab = c => c.label;
 const cadLabel = v => /km\/h/i.test(v) ? 'Vitesse' : /\/\s*500\s*m/i.test(v) ? 'Allure' : 'Cadence';
 const allSessions = DATA.flatMap(c => c.sessions.map(s => ({...s, cat:c})));
 const exTime = e => e.seqs.reduce((a,q) => a + q.groups.reduce((b,g) => b + g.n * g.steps.reduce((c,st) => c + (st.dur||0), 0), 0), 0);
 const exApprox = e => e.seqs.some(q => q.groups.some(g => g.steps.some(st => st.approx)));
 const seqTime = q => q.groups.reduce((a,g) => a + g.n*g.steps.reduce((b,st)=>b+(st.dur||0),0), 0);
 const sessTime = s => s.exercises.reduce((a,e) => a + exTime(e), 0);
+const seqApprox = q => q.groups.some(g => g.steps.some(st => st.approx));
+// durée en minutes arrondies ; fourchette lue dans le résumé Excel quand l'exercice contient des durées approximatives
+const fmtMin = (sec, ap) => { const m = sec / 60, r = Math.max(1, Math.round(m)); return (ap || Math.abs(m - r) > .01 ? '≈ ' : '') + r + ' min'; };
+const exRange = e => { const t = exTime(e) / 60;
+  if (exApprox(e)) { const m = /(\d+)\s*(?:à|-|–)\s*(\d+)\s*m/i.exec(e.dureeTxt || ''); if (m) return [+m[1], +m[2], true]; }
+  return [t, t, exApprox(e)]; };
+const fmtRange = ([lo, hi, ap]) => lo === hi ? fmtMin(lo * 60, ap) : `${Math.round(lo)} à ${Math.round(hi)} min`;
+const sessRange = s => s.exercises.map(exRange).reduce((a, r) => [a[0] + r[0], a[1] + r[1], a[2] || r[2]], [0, 0, false]);
 const effortCount = s => s.exercises.reduce((a,e) => a + e.seqs.reduce((b,q) => b + q.groups.reduce((c,g) => c + g.n * g.steps.filter(st => kind(st.type)==='effort').length, 0), 0), 0);
 const params = st => [
   st.res && ['Résistance', st.res],
@@ -197,7 +209,7 @@ function home() {
   <div class="cats">${DATA.map(c => `
     <button class="cat ${c.kind==='libre'?'libre':''}" data-go="c-${esc(c.id)}">
       ${c.img ? `<span class="pic"><img src="${esc(c.img)}" alt=""></span>` : ''}
-      <span class="lab"><span><h2>${esc(c.name)}</h2><small>${c.sub ? esc(c.sub) + ' · ' : ''}${c.sessions.length} séance${c.sessions.length>1?'s':''}</small></span><span class="go">${ico.go}</span></span>
+      <span class="lab"><span><h2>${esc(c.label)}</h2><small>${c.sessions.length} séance${c.sessions.length>1?'s':''}</small></span><span class="go">${ico.go}</span></span>
     </button>`).join('')}</div>
   <p class="soon">Prototype : Résistance, Renforcement musculaire et Souplesse arriveront avec les prochaines séances.</p>`;
 }
@@ -211,7 +223,7 @@ function catView(c) {
       <h3>Séance #${s.num}</h3>
       <p class="ex">${s.exercises.map(e => esc(e.name)).join(' · ')}</p>
       <div class="stats">
-        <div class="stat"><span class="num">${s.exercises.some(exApprox)?'≈ ':''}${mins(sessTime(s))}</span><span>durée</span></div>
+        <div class="stat"><span class="num">${fmtRange(sessRange(s))}</span><span>durée</span></div>
         <div class="stat"><span class="num">${s.exercises.length}</span><span>exercices</span></div>
         <div class="stat"><span class="num">${effortCount(s)}</span><span>séries d'effort</span></div>
       </div>
@@ -227,15 +239,15 @@ function sessView(s) {
   ${s.img ? `<div class="simg big"><img src="${esc(s.img)}" alt=""></div>` : ''}
   <h1 style="font-size:clamp(36px,9vw,52px)">Séance #${s.num}</h1>
   <p class="lede" style="margin-top:6px">${s.exercises.map(e => esc(e.name)).join(' · ')}</p>
-  <div class="stats"><div class="stat"><span class="num">${s.exercises.some(exApprox)?'≈ ':''}${mins(sessTime(s))}</span><span>durée totale</span></div>
+  <div class="stats"><div class="stat"><span class="num">${fmtRange(sessRange(s))}</span><span>durée totale</span></div>
   <div class="stat"><span class="num">${effortCount(s)}</span><span>séries d'effort</span></div>
   <div class="stat"><span class="num">${done}</span><span>fois réalisée</span></div></div>
   ${s.warning ? `<div class="warn">${ico.warn}<p>${esc(s.warning)}</p></div>` : ''}
   ${s.exercises.map((e,i) => `
   <section class="exo">
-    <div class="eh"><span class="idx">${i+1}</span><h2>${esc(e.name)}</h2><span class="t">${exApprox(e)?'≈ ':''}${mins(exTime(e))}</span></div>
+    <div class="eh"><span class="idx">${i+1}</span><h2>${esc(e.name)}</h2><span class="t">${fmtRange(exRange(e))}</span></div>
     <dl class="meta">${e.diff?`<dt>Difficulté</dt><dd>${esc(e.diff)}</dd>`:''}${e.obj?`<dt>Objectifs</dt><dd>${esc(e.obj)}</dd>`:''}${e.dureeTxt?`<dt>Durée</dt><dd>${esc(e.dureeTxt)}</dd>`:''}</dl>
-    <ol class="seqs">${e.seqs.map(q => `<li><span>${esc(q.name)}</span><span>${mins(seqTime(q))}</span></li>`).join('')}</ol>
+    <ol class="seqs">${e.seqs.map(q => `<li><span>${esc(q.name)}</span><span>${fmtMin(seqTime(q), seqApprox(q))}</span></li>`).join('')}</ol>
   </section>`).join('')}
   <div class="cta"><button data-start="${esc(s.id)}">${ico.play}Démarrer la séance guidée</button></div>`;
 }
@@ -262,6 +274,13 @@ function beep(f = 880, d = .12, v = .25, w = 'sine') {
     g.gain.setValueAtTime(v, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + d);
     o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + d); } catch(e) {}
 }
+function gong() {
+  if (!audio) return;
+  try { const t0 = audio.currentTime, out = audio.createGain(); out.gain.value = .9; out.connect(audio.destination);
+    [[196, .55], [392, .3], [523, .2], [784, .12]].forEach(([f, v]) => { const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = f; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .01); g.gain.exponentialRampToValueAtTime(.001, t0 + 1.8);
+      o.connect(g).connect(out); o.start(t0); o.stop(t0 + 1.9); }); } catch(e) {}
+}
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e) {} };
 
 function start(s) {
@@ -287,7 +306,7 @@ const elapsed = () => R.el + (R.on ? (Date.now() - R.t0) / 1000 : 0);
 const manual = it => it.st && (it.st.approx || !it.st.dur);
 function play(on) { if (on === R.on) return; if (on) R.t0 = Date.now(); else R.el = elapsed(); R.on = on; draw(); }
 function show(i) {
-  R.i = Math.max(0, Math.min(i, R.items.length - 1)); R.el = 0; R.t0 = Date.now(); R.beeped = null; R.ten = 0; R.cue = {hint: false, now: false, val: null};
+  R.i = Math.max(0, Math.min(i, R.items.length - 1)); R.el = 0; R.t0 = Date.now(); R.beeped = null; R.ten = 0; R.cue = {hint: false, now: false, val: null}; R.gonged = false;
   const it = R.items[R.i];
   R.on = !!it.st;
   if (it.k === 'done' && !R.saved) { R.saved = true; hist.push({id: R.s.id, at: Date.now()}); saveHist(); beep(660,.2); setTimeout(() => beep(990,.35), 220); buzz([200,100,200]); }
@@ -307,10 +326,10 @@ function draw() {
         <div class="params">${params(f).map(([k,v]) => `<div class="param"><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div>
         <p>${esc(f.type)}${f.mvt ? ' · ' + esc(f.mvt) : ''}${f.dur ? ' · ' + (f.approx ? '≈ ' : '') + mmss(f.dur) : ''}</p></div>` : ''; })()}
       ${e.diff ? `<p><b>Difficulté :</b> ${esc(e.diff)}</p>` : ''}
-      <p><b>Durée :</b> ${exApprox(e)?'≈ ':''}${mins(exTime(e))}</p>
+      <p><b>Durée :</b> ${fmtRange(exRange(e))}</p>
       ${e.general.length ? `<h3 style="font-size:22px;margin:16px 0 6px">Consignes</h3>${tips(e.general)}` : ''}
       <h3 style="font-size:22px;margin:16px 0 0">Déroulé</h3>
-      ${e.seqs.map(q => `<div class="seq"><h3>${esc(q.name)}</h3><span>${mins(seqTime(q))}</span></div>${tips(q.notes)}
+      ${e.seqs.map(q => `<div class="seq"><h3>${esc(q.name)}</h3><span>${fmtMin(seqTime(q), seqApprox(q))}</span></div>${tips(q.notes)}
       ${q.groups.map(g => `<div class="grp"><span class="rep ${g.n===1?'one':''}">${g.n>1?'×'+g.n:''}</span><div class="steps">${g.steps.map(st => `
         <div class="step k-${kind(st.type)}"><span><span class="dot"></span><b>${esc(st.type)}</b>${st.mvt?' · '+esc(st.mvt):''}</span><span class="d">${st.approx?'≈ ':''}${mmss(st.dur)}</span>
         ${params(st).length ? `<div class="chips">${params(st).map(([k,v]) => `<span class="chip">${esc(k)} ${esc(v)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div></div>`).join('')}`).join('')}</div>`;
@@ -325,8 +344,9 @@ function draw() {
       <div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <div class="tm"><span class="num" id="tm">0:00</span><small>${m ? `objectif ≈ ${mmss(st.dur)}` : 'restant'}</small></div></div>
       <div class="hint" id="hint"></div>
-      ${params(st).length ? `<div class="params">${params(st).map(([k,v]) => `<div class="param" ${k==='Résistance'?'id="pres"':''}><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div>` : ''}
-      ${n ? `<div class="next" id="nx"><span>Ensuite</span><b>${n.st ? `${esc(n.st.type)}${n.st.res ? ' · résistance ' + esc(n.st.res) : ''}${n.st.charge ? ' · ' + esc(n.st.charge) : ''}${n.st.dur ? ' · ' + (n.st.approx ? '≈ ' : '') + mmss(n.st.dur) : ''}` : 'Changement d\'exercice : ' + esc(n.e.name)}</b></div>` : ''}`;
+      <div class="chg" id="chg" aria-live="assertive"><span>Change la résistance</span><b class="num"></b><small></small></div>
+      ${params(st).length ? `<div class="params">${params(st).map(([k,v]) => `<div class="param" ${k==='Résistance'?'id="pres"':k==='Vitesse'?'id="pspd"':''}><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div>` : ''}
+      ${n ? `<div class="next" id="nx"><span>Ensuite</span><b>${n.st ? `${esc(n.st.type)}${n.st.res ? ' · résistance ' + esc(n.st.res) : ''}${/km\/h/i.test(n.st.cad || '') ? ' · ' + esc(n.st.cad) : ''}${n.st.charge ? ' · ' + esc(n.st.charge) : ''}${n.st.dur ? ' · ' + (n.st.approx ? '≈ ' : '') + mmss(n.st.dur) : ''}` : 'Changement d\'exercice : ' + esc(n.e.name)}</b></div>` : ''}`;
     ctl = `<button class="s" data-a="prev" aria-label="Étape précédente">${ico.prev}</button>` +
       (m ? `<button class="wide" data-a="next">Terminé</button>` : `<button class="b" data-a="toggle" aria-label="${R.on?'Pause':'Reprendre'}">${R.on ? ico.pause : ico.play}</button>`) +
       `<button class="s" data-a="next" aria-label="Étape suivante">${ico.next}</button>`;
@@ -336,7 +356,7 @@ function draw() {
     <div class="where">${esc(ex)}<small>${esc(clab(s.cat))} · Séance #${s.num}</small></div>
     <div class="left"><span id="left">${mmss(remainingAfter(R.i))}</span><small>restant</small></div></div>
     <div class="prog"><i id="pg"></i></div>
-    <div class="rmain">${body}</div><div class="ctl">${ctl}</div>
+    <div class="rmain">${body}</div><div class="ctl">${ctl}${it.st ? '<button class="plus" data-a="plus10" aria-label="Avancer le chrono de 10 secondes">+10 s</button>' : ''}</div>
     <div class="ask" id="ask"><p>Quitter la séance en cours ?</p><div><button data-a="stay">Continuer</button><button class="y" data-a="close">Quitter</button></div></div>`;
   tick();
 }
@@ -345,6 +365,45 @@ function draw() {
    - baisse (ou exercice sans montée progressive) : bulle 10 s avant, nouvelle valeur en surbrillance 5 s avant ;
    - hausse : surbrillance 20 s avant, valeur qui monte petit à petit jusqu'à la cible 5 s avant. */
 const RAMP_FROM = {'Vélo horizontal': 10}; // début de la montée progressive (s avant la fin), 20 s par défaut
+/* Mode de réglage selon la machine (nom de l'exercice) :
+   - progressif (défaut : boutons, vélos) : repères §6 ;
+   - manuel (rameur) : changement d'un coup, carte « Change la résistance » de 5 s, toujours pendant la récupération ;
+   - tapis : vitesse à saisir 20 s avant la fin de la phase qui précède un effort. */
+const MODE = name => /rameur/i.test(name) ? 'manuel' : /tapis/i.test(name) ? 'tapis' : 'progressif';
+const speed = v => { const m = /([\d.,]+)\s*km\/h/i.exec(v || ''); return m ? +m[1].replace(',', '.') : NaN; };
+function chgCard(on, val, left) {
+  const c = document.getElementById('chg'); if (!c) return;
+  c.classList.toggle('on', on);
+  if (on) { c.querySelector('b').textContent = val; c.querySelector('small').textContent = `Il reste ${Math.max(0, Math.ceil(left))} s`; }
+}
+function machineCue(it, left, el) {
+  const mode = MODE(it.e.name), c = R.cue;
+  if (mode === 'progressif') return resCue(it, left);
+  const nIt = R.items[R.i + 1], prev = R.items[R.i - 1];
+  if (mode === 'manuel') {
+    const cur = +it.st.res, isEff = kind(it.st.type) === 'effort';
+    let show = false, val = null;
+    // début de récup juste après un effort : régler la résistance de la récup pendant ses 5 premières secondes
+    if (!isEff && prev?.st && kind(prev.st.type) === 'effort' && +prev.st.res !== cur && el < 5) { show = true; val = cur; }
+    // fin d'étape (hors effort) avant une autre résistance : 5 dernières secondes
+    else if (!isEff && nIt?.st?.res && +nIt.st.res !== cur && left <= 5) { show = true; val = +nIt.st.res; }
+    if (show && R.on && !c.now) { beep(740, .18, .4); buzz([80, 60, 80]); }
+    c.now = show; chgCard(show, val, show && el < 5 && val === cur ? 5 - el : left);
+    return;
+  }
+  // tapis : uniquement le passage vers un effort (récup ou préparation → effort)
+  const p = document.getElementById('pspd'), h = document.getElementById('hint');
+  if (!p || !h || !nIt?.st || kind(nIt.st.type) !== 'effort' || kind(it.st.type) === 'effort') return;
+  const cur = speed(it.st.cad), nx = speed(nIt.st.cad);
+  if (!(nx > 0) || cur === nx) return;
+  const on = left <= 20;
+  if (on && R.on && !c.now) { beep(740, .18, .4); buzz([80, 60, 80]); }
+  c.now = on;
+  p.classList.toggle('hot', on);
+  p.children[0].textContent = on ? nIt.st.cad : it.st.cad; p.children[1].textContent = on ? 'Saisis la vitesse' : 'Vitesse';
+  h.textContent = on ? `Vitesse de l'effort : ${nIt.st.cad} ${nx > cur ? '↑' : '↓'}` : ''; h.classList.toggle('on', on);
+}
+
 function resCue(it, left) {
   const nIt = R.items[R.i + 1], p = document.getElementById('pres'), h = document.getElementById('hint');
   if (!p || !h || !nIt || !nIt.st || !nIt.st.res || R.s.kind !== 'machine') return;
@@ -362,7 +421,9 @@ function resCue(it, left) {
   }
   // bips : apparition de la bulle, bascule « maintenant », chaque nouveau palier de la montée
   const c = R.cue, isNow = hot && (left <= 5 || !ramp);
-  if (R.on && ((hint && !c.hint) || (isNow && !c.now) || (hot && ramp && val !== c.val))) { beep(740, .14, .3); buzz(60); }
+  const dropNow = isNow && !up && !c.now;
+  if (R.on && dropNow && kind(it.st.type) === 'effort') { gong(); buzz([300]); R.gonged = true; }
+  else if (R.on && ((hint && !c.hint) || (isNow && !c.now) || (hot && ramp && val !== c.val))) { beep(740, .14, .3); buzz(60); }
   c.hint = !!hint; c.now = isNow; c.val = hot ? val : null;
   p.classList.toggle('hot', hot);
   p.children[0].textContent = val; p.children[1].textContent = lab;
@@ -381,13 +442,13 @@ function tick() {
     if (tm) tm.textContent = m ? mmss(e) : mmss(Math.ceil(left));
     if (fg) fg.style.strokeDashoffset = m ? -Math.min(100, e / (st.dur || 1) * 100) : -(Math.min(1, e / st.dur) * 100);
     const nx = document.getElementById('nx'); if (nx) nx.classList.toggle('hot', !m && left <= 10);
-    if (!m && st.res) resCue(it, left);
+    if (!m && R.s.kind === 'machine') machineCue(it, left, e);
     if (!m && R.on) {
       const sec = Math.ceil(left);
       const ten = Math.floor(e / 10);
       if (R.s.kind === 'libre' && ten > R.ten && left > 3.5) { R.ten = ten; beep(620, .09, .2); buzz(40); }
       if (it.k === 'recup' && sec <= 3 && sec >= 1 && R.beeped !== sec) { R.beeped = sec; beep(1050, .22, .55, 'square'); buzz(120); }
-      if (left <= 0) { beep(1320, .35); buzz(250); show(R.i + 1); return; }
+      if (left <= 0) { if (it.k === 'effort' && !R.gonged) gong(); else beep(1320, .35); buzz(250); show(R.i + 1); return; }
     }
   }
   const pg = document.getElementById('pg'); if (pg) pg.style.width = (100 - rest / total * 100).toFixed(1) + '%';
@@ -397,7 +458,8 @@ function tick() {
 run.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a;
-  if (a === 'toggle') play(!R.on);
+  if (a === 'plus10') { R.t0 -= 10000; if (!R.on) R.el += 10; tick(); }
+  else if (a === 'toggle') play(!R.on);
   else if (a === 'next') show(R.i + 1);
   else if (a === 'prev') show(R.i - 1);
   else if (a === 'quit') { if (R.items[R.i].k === 'done') close(); else document.getElementById('ask').classList.add('on'); }
