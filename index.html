@@ -153,7 +153,9 @@ summary h2{font-size:28px;flex:1}summary .t{font:700 20px "Barlow Condensed",san
 .hint::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
 .chg{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);max-width:480px;margin:auto;padding:22px 18px;border-radius:24px;background:#fff;color:var(--navy);text-align:center;box-shadow:0 24px 60px #0007;display:none;z-index:2}
 .chg.on{display:block;animation:pop .25s ease-out}.chg span{display:block;font:800 30px/1.1 "Barlow Condensed",sans-serif}
-.chg b{display:block;font-size:clamp(90px,30vw,140px);line-height:1;margin:6px 0}.chg small{font-size:16px;font-weight:600;opacity:.8}
+.chg b{display:block;font-size:clamp(90px,30vw,140px);line-height:1;margin:6px 0}.chg b.long{font-size:clamp(60px,19vw,104px)}
+.chg em{display:block;font:800 24px/1.15 "Barlow Condensed",sans-serif;font-style:normal;margin:0 0 6px}.chg em:empty{display:none}
+.param.du{padding:5px 9px;min-width:0;align-self:center}.param.du .num{font-size:17px}.chg small{font-size:16px;font-weight:600;opacity:.8}
 .note{max-width:440px;padding:8px 14px;border-radius:14px;background:#00000033;font-size:16px;font-weight:600;line-height:1.3;border-left:4px solid #fff;text-align:left}
 .flip{display:none;padding:10px 18px;border-radius:16px;background:#fff;color:var(--navy);font:800 26px/1.1 "Barlow Condensed",sans-serif;box-shadow:0 10px 24px #0005}
 .flip.on{display:block;animation:pop .25s ease-out,pulse .5s .25s infinite alternate}
@@ -205,19 +207,15 @@ const noteFor = it => { if (!it.q) return ''; const gs = it.q.groups; let i = gs
   for (let j = i; j >= 0; j--) if (gs[j].notes && gs[j].notes.length) return gs[j].notes.map(b => [b.t, ...b.sub].join(' ')).join(' · ');
   return (it.q.notes || []).map(b => [b.t, ...b.sub].join(' ')).join(' · '); };
 // écran d'ouverture : réglages sans le libellé « Cadence » (valeur explicite), bulle retirée si la cadence est libre
-const niv = ([k, v]) => k === 'Résistance' ? ['', 'Niv ' + v] : [k, v];   // résistance = « Niv 8 », sans libellé
+// résistance = « Niv 8 », sans libellé ; cadence, vitesse ou allure avec son unité (rpm, km/h, /500m) : sans libellé
+const niv = ([k, v]) => k === 'Résistance' ? ['', 'Niv ' + v] : ['Cadence', 'Vitesse', 'Allure'].includes(k) && /rpm|km\/h|\/\s*500\s*m/i.test(v) ? ['', v] : [k, v];
 const introParams = st => params(st, true).flatMap(([k, v]) => {
   if (!['Cadence', 'Allure', 'Vitesse'].includes(k)) return [niv([k, v])];
   if (/^(libre|na|-)$/i.test(String(v).trim())) return [];
   if (k === 'Cadence' && /^[<>≥≤]?\s*\d+([.,]\d+)?(\s*-\s*\d+)?$/.test(String(v).trim())) v = v + ' rpm';   // « > 50 » sans unité = rpm
   return [[k === 'Vitesse' && isNum(v) ? 'Vitesse' : '', v]]; });
-// « Pédale pendant 1 min » : mouvement conjugué + durée
-const VERBS = [[/^r[ée]tro/i, 'Rétropédale'], [/^p[ée]dal/i, 'Pédale'], [/^ram/i, 'Rame'], [/^course/i, 'Cours'], [/^mont[ée]e/i, 'Monte les marches'],
-  [/^marche/i, 'Marche'], [/^pouss/i, 'Pousse le traîneau'], [/^balancier/i, 'Balance la kettlebell'], [/^saut/i, 'Saute']];
-const durTxt = (sec, ap) => { const m = Math.floor(sec / 60), r = sec % 60; const t = m ? (r ? `${m} min ${r} s` : `${m} min`) : `${r} s`; return (ap ? 'environ ' : '') + t; };
-const phrase = st => { const v = (VERBS.find(([re]) => re.test(st.mvt || '')) || [0, st.mvt || st.type])[1];
-  const reps = st.reps && isNum(st.reps) ? ` (${st.reps} ${/pouss/i.test(st.mvt || '') ? 'allers-retours' : 'répétitions'})` : '';
-  return st.dur ? `${v} pendant ${durTxt(st.dur, st.approx)}${reps}` : v + reps; };
+// durée d'une étape en clair : « 1 min », « 20 s », « ≈ 45 s »
+const durTxt = (sec, ap) => { const m = Math.floor(sec / 60), r = sec % 60; const t = m ? (r ? `${m} min ${r} s` : `${m} min`) : `${r} s`; return (ap ? '≈ ' : '') + t; };
 // consigne machine : quoi afficher sur l'écran de la machine, déduit des étapes de l'exercice
 const displayTip = e => { const sts = e.seqs.flatMap(q => q.groups.flatMap(g => g.steps)), has = re => sts.some(st => re.test(st.cad || ''));
   const parts = [sts.some(st => st.res) && 'la résistance', has(/rpm/i) && 'la cadence (rpm)', has(/\/\s*500\s*m/i) && "l'allure au 500 m",
@@ -427,10 +425,8 @@ function draw() {
       ${TIME_WARN_MACHINES.test(e.name) ? `<div class="warn">${ico.warn}<p>${esc(TIME_WARN)}</p></div>` : ''}
       ${s.kind === 'machine' && displayTip(e) ? `<p class="mtip">${ico.warn}<span>${esc(displayTip(e))}</span></p>` : ''}
       ${(() => { const f = e.seqs[0]?.groups[0]?.steps[0]; return f ? `<div class="first"><h3>Réglage de départ</h3>
-        <div class="params">${introParams(f).map(([k,v]) => `<div class="param"><span class="num">${esc(v)}</span>${k ? `<span>${esc(k)}</span>` : ''}</div>`).join('')}</div>
-        <p>${esc(phrase(f))}</p></div>` : ''; })()}
-      ${e.diff ? `<p><b>Difficulté :</b> ${esc(e.diff)}</p>` : ''}
-      <p><b>Durée :</b> ${esc(durSplit(e))}</p>
+        <div class="params">${introParams(f).map(([k,v]) => `<div class="param"><span class="num">${esc(v)}</span>${k ? `<span>${esc(k)}</span>` : ''}</div>`).join('')}${f.dur ? `<div class="param du"><span class="num">${esc(durTxt(f.dur, f.approx))}</span></div>` : ''}</div>
+        </div>` : ''; })()}
       ${e.general.length ? `<h3 style="font-size:22px;margin:16px 0 6px">Consignes</h3>${tips(e.general)}` : ''}
       <h3 style="font-size:22px;margin:16px 0 0">Déroulé</h3>
       ${e.seqs.map(q => `<div class="seq"><h3>${esc(q.name)}</h3><span>${fmtMin(seqTime(q), seqApprox(q))}</span></div>${tips(q.notes)}
@@ -448,7 +444,7 @@ function draw() {
       <div class="flip" id="flip"></div>
       <div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <div class="tm"><span class="num" id="tm">0:00</span><small>${m ? `objectif ≈ ${mmss(st.dur)}` : 'restant'}</small></div></div>
-      <div class="chg" id="chg" aria-live="assertive"><span>Change la résistance</span><b class="num"></b><small></small></div>
+      <div class="chg" id="chg" aria-live="assertive"><span>Change la résistance</span><b class="num"></b><em></em><small></small></div>
       <div class="pw"><div class="hint" id="hint"></div>
       ${params(st, true).length ? `<div class="params">${params(st, true).map(([k,v]) => `<div class="param" ${k==='Résistance' || (k==='Vitesse' && !st.res && isNum(st.cad)) ? 'id="pres"' : k==='Vitesse' ? 'id="pspd"' : ''}><span class="num">${esc(niv([k, v])[1])}</span><span>${esc(niv([k, v])[0])}</span></div>`).join('')}</div>` : ''}</div>
       ${n ? nextCard(st, n) : ''}`;
@@ -491,10 +487,11 @@ const dropAt = (it, nIt) => /^r[ée]sistance/i.test(R.s.cat.label) ? 2 : holdEnd
 const TAPIS_S_PAR_KMH = 2.5, TAPIS_MIN_S = 8, TAPIS_MAX_S = 20; // avance de la consigne tapis : 2,5 s par km/h d'écart, bornée à 8–20 s
 const MODE = name => /rameur/i.test(name) ? 'manuel' : /tapis/i.test(name) ? 'tapis' : 'progressif';
 const speed = v => { const m = /([\d.,]+)\s*km\/h/i.exec(v || ''); return m ? +m[1].replace(',', '.') : NaN; };
-function chgCard(on, val, left, title = 'Change la résistance') {
+function chgCard(on, val, left, title = 'Change la résistance', extra = '') {
   const c = document.getElementById('chg'); if (!c) return;
   c.classList.toggle('on', on);
-  if (on) { c.querySelector('span').textContent = title; c.querySelector('b').textContent = val; c.querySelector('small').textContent = `Il reste ${Math.max(0, Math.ceil(left))} s`; }
+  if (on) { const b = c.querySelector('b'); c.querySelector('span').textContent = title; b.textContent = val; b.classList.toggle('long', String(val).length > 5);
+    c.querySelector('em').textContent = extra; c.querySelector('small').textContent = `Il reste ${Math.max(0, Math.ceil(left))} s`; }
 }
 const pdir = m => /r[ée]tro/i.test(m || '') ? 'rétro' : /p[ée]dal/i.test(m || '') ? 'avant' : null;
 // Puissance, vélo elliptique : après l'écran figé, consigne « Inverse le pédalage ! » 5 s au début de la récupération
@@ -521,7 +518,7 @@ function machineCue(it, left, el) {
     // fin d'étape (hors effort) avant une autre résistance : 5 dernières secondes
     else if (!isEff && nIt?.st?.res && +nIt.st.res !== cur && left <= 5) { show = true; val = +nIt.st.res; }
     if (show && R.on && !c.now) { beep(740, .18, .4); buzz([80, 60, 80]); }
-    c.now = show; chgCard(show, val, show && el < 5 && val === cur ? 5 - el : left);
+    c.now = show; chgCard(show, 'Niv ' + val, show && el < 5 && val === cur ? 5 - el : left);
     return;
   }
   // tapis : hausse → « Saisis la vitesse » (écart × 2,5 s, entre 8 et 20 s avant la fin) ; baisse → « Baisse maintenant » 5 s avant la fin
@@ -532,16 +529,17 @@ function machineCue(it, left, el) {
   const up = nx > cur;
   const lead = up ? Math.min(it.st.dur, Math.max(TAPIS_MIN_S, Math.min(TAPIS_MAX_S, (nx - cur) * TAPIS_S_PAR_KMH))) : 5;
   const on = left <= lead;
+  const gongNow = on && !up && kind(it.st.type) === 'effort' && kind(nIt.st.type) !== 'effort';   // fin d'effort : gong + grande carte
   if (on && R.on && !c.now) {
-    if (!up && kind(it.st.type) === 'effort' && kind(nIt.st.type) !== 'effort') { gong(); buzz([300]); R.gonged = true; }
+    if (gongNow) { gong(); buzz([300]); R.gonged = true; }
     else { beep(740, .18, .4); buzz([80, 60, 80]); }
   }
   c.now = on;
-  const nxc = document.getElementById('nx');   // « Baisse maintenant » avec gong : carte Ensuite retirée
-  if (nxc) nxc.style.visibility = on && !up && kind(it.st.type) === 'effort' && kind(nIt.st.type) !== 'effort' ? 'hidden' : '';
-  p.classList.toggle('hot', on);
-  p.children[0].textContent = on ? `${nIt.st.cad} ${up ? '↑' : '↓'}` : it.st.cad;
-  p.children[1].textContent = on ? (up ? 'Saisis la vitesse' : 'Baisse maintenant') : 'Vitesse';
+  if (gongNow || c.card) chgCard(gongNow, nIt.st.cad, left, 'Baisse maintenant');
+  c.card = gongNow;
+  p.classList.toggle('hot', on && !gongNow);
+  p.children[0].textContent = on && !gongNow ? `${nIt.st.cad} ${up ? '↑' : '↓'}` : it.st.cad;
+  p.children[1].textContent = on && !gongNow ? (up ? 'Saisis la vitesse' : 'Baisse maintenant') : '';
 }
 
 function resCue(it, left) {
@@ -558,10 +556,13 @@ function resCue(it, left) {
     txt = left <= at ? pre + nx : `${pre}${val} ↑`;
     lab = left <= at ? (toEff ? "C'est parti !" : (it.st.res ? 'Niv Cible' : 'Vitesse cible')) : noun;
   } else if (!up && left <= dropAt(it, nIt)) { hot = true; val = nx; txt = `${pre}${nx} ↓`; lab = 'Baisse maintenant'; }
-  const nxc = document.getElementById('nx');   // « Baisse maintenant » avec gong : carte Ensuite retirée
-  if (nxc) nxc.style.visibility = hot && !up && kind(it.st.type) === 'effort' && !toEff ? 'hidden' : '';
-  const c = R.cue, isNow = hot && (up ? left <= at : true);
-  const dropNow = hot && !up && !c.now;
+  // fin d'effort avec gong : la baisse s'affiche dans la grande carte (jusqu'à la fin de l'étape, écran figé compris), pas dans la case
+  const gongNow = hot && !up && kind(it.st.type) === 'effort' && !toEff;
+  if (gongNow || R.cue.card) chgCard(gongNow, pre + nx, holdEnd(it, nIt) ? HOLD_S + left : left, 'Baisse maintenant');   // ne masque pas les autres cartes
+  R.cue.card = gongNow;
+  if (gongNow) { hot = false; txt = pre + cur; lab = noun; }
+  const c = R.cue, isNow = (hot || gongNow) && (up ? left <= at : true);
+  const dropNow = (hot || gongNow) && !up && !c.now;
   if (R.on && dropNow && kind(it.st.type) === 'effort' && !toEff) { gong(); buzz([300]); R.gonged = true; }
   else if (R.on && ((isNow && !c.now) || (hot && up && val !== c.val))) { beep(740, .14, .3); buzz(60); }
   if (hot && val !== c.val) { p.classList.remove('blink'); void p.offsetWidth; p.classList.add('blink'); }   // clignote à chaque changement
